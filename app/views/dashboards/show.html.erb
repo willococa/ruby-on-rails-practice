@@ -1,1 +1,16 @@
 <h1>Dashboard</h1>
+<%= form_for @shout do |form| %>
+        <%= form.text_field :body, placeholder: "shout here!", required: true %>
+        <%= form.submit "Shout!" %>
+    <!-- form_for @object, html: { multipart: true }, do |f| -->
+    <!-- form_for @object, html: { class: "classname" }, do |f| -->
+
+    
+<% end %>
+
+<h2>Shouts: </h2>    
+<% @shouts.each do |shout| %>
+    <div>
+        <%= shout.body %>
+    </div>
+<% end %>
