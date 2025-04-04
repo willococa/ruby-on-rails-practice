@@ -4,11 +4,11 @@ Rails.application.routes.draw do
   end
   root to: "home#show"
 
-  resources :shouts, only: [:create]
+  resources :shouts, only: [:create, :show]
   resources :passwords, controller: "clearance/passwords", only: [:create, :new]
   resource :session, only: [:create, :new, :destroy]
 
-  resources :users, only: [:create] do
+  resources :users, only: [:create, :show] do
     resource :password,
       controller: "clearance/passwords",
       only: [:edit, :update]

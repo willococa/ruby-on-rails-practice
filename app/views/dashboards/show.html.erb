@@ -9,8 +9,4 @@
 <% end %>
 
 <h2>Shouts: </h2>    
-<% @shouts.each do |shout| %>
-    <div>
-        <%= shout.body %>
-    </div>
-<% end %>
+<%= render @shouts %>
