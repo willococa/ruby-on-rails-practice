@@ -1,9 +1,11 @@
 <h1>Dashboard</h1>
 <%= form_for @shout do |form| %>
-        <%= form.text_field :body, placeholder: "shout here!", required: true %>
-        <%= form.submit "Shout!" %>
-    <!-- form_for @object, html: { multipart: true }, do |f| -->
-    <!-- form_for @object, html: { class: "classname" }, do |f| -->
+    <%= form.fields_for :content do |content_form| %>
+        <%= content_form.text_field :body, placeholder: "shout here!", required: true %>
+        
+    <% end %>
+        
+    <%= form.submit "Shout!" %>
 
     
 <% end %>
