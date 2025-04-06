@@ -1,4 +1,12 @@
 module ShoutHelper
+
+  def shout_form_for(content_type)
+    form_for Shout.new do |f|
+      f.hidden_field(:content_type, value: content_type) +
+      f.fields_for(:content){|content_form| yield content_form}+
+      f.submit("Shout!")
+    end
+  end
   def like_button(shout)
     if current_user.liked?(shout)
       button_to "Unlike", unlike_shout_path(shout), method: :delete
