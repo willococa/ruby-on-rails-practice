@@ -1,33 +1,10 @@
 <h1>Dashboard</h1>
 <%= shout_form_for(TextShout) do |form| %>
-    <%= content_form.text_field :body, placeholder: "shout here!", required: true %>
+    <%= form.text_field :body, placeholder: "shout here!", required: true %>
 <% end %>
 
-<%= shout_form_for(TextShout) do |form| %>
-     <%= content_form.file_field :image,  required: true %>
-<% end %>
-<%= form_for @shout do |form| %>
-    <%= form.hidden_field :content_type, value: "TextShout" %>
-    <%= form.fields_for :content do |content_form| %>
-        <%= content_form.text_field :body, placeholder: "shout here!", required: true %>
-        
-    <% end %>
-        
-    <%= form.submit "Shout!" %>
-
-    
-<% end %>
-<%= form_for @shout do |form| %>
-    <%= form.hidden_field :content_type, value: "PhotoShout" %>
-
-    <%= form.fields_for :content do |content_form| %>
-        <%= content_form.file_field :image,  required: true %>
-        <%= form.submit "Shout!" %>
-        
-    <% end %>
-        
-
-    
+<%= shout_form_for(PhotoShout) do |form| %>
+     <%= form.file_field :image,  required: true %>
 <% end %>
 <h2>Shouts: </h2>    
 <%= render @shouts %>

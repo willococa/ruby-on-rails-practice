@@ -14,20 +14,11 @@ class ShoutsController < ApplicationController
   end
 
   def content_from_params
-    case params[:shout][:content_type]
-    when "TextShout"
-      TextShout.new(text_shout_content_params)
-    when "PhotoShout"
-      PhotoShout.new(photo_shout_content_params)
-    end
+    params[:content_type].constantize.new(content_params)
   end
 
-  def text_shout_content_params
-    params.require(:shout).require(:content).permit(:body)
-  end
-
-  def photo_shout_content_params
-    params.require(:shout).require(:content).permit(:image)
+  def content_params
+    params.require(:shout).require(:content).permit!
   end
 
   def redirect_options_for(shout)
