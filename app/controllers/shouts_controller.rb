@@ -14,7 +14,7 @@ class ShoutsController < ApplicationController
   end
 
   def content_from_params
-    params[:content_type].constantize.new(content_params)
+    params[:content_type].new(content_params)
   end
 
   def content_params

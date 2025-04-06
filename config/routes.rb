@@ -3,8 +3,8 @@ Rails.application.routes.draw do
     root to: "dashboards#show", as: "signed_in_root"
   end
   root to: "home#show"
-  post "text_shouts" => "shouts#create", defaults: { content_type: "TextShout" }
-  post "photo_shouts" => "shouts#create", defaults: { content_type: "PhotoShout" }
+  post "text_shouts" => "shouts#create", defaults: { content_type: TextShout }
+  post "photo_shouts" => "shouts#create", defaults: { content_type: PhotoShout }
   resources :shouts, only: [:show] do
     member do
       post "like" => "likes#create"
