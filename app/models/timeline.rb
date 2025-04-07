@@ -1,6 +1,7 @@
 class Timeline 
   def initialize(users, scope: Shout)
     @users = users
+    @scope = scope
   end
 
   def shouts
@@ -13,6 +14,5 @@ class Timeline
   end
   private
 
-  attr_reader :users, scope :name, -> { where(:attibute => value)}
-  # Ex:- scope :active, -> {where(:active => true)}
+  attr_reader :users, :scope 
 end
