@@ -7,7 +7,7 @@ class Search
   end
 
   def run 
-    SearchQuery.new(term: "##{term}").to_relation
+    SearchQuery.new(term: "#{term}").to_relation
   end
 
   alias results run

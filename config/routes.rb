@@ -11,6 +11,7 @@ Rails.application.routes.draw do
       delete "unlike" =>  "likes#destroy"
     end
   end
+  resource :search, only: :show
   resources :passwords, controller: "clearance/passwords", only: [:create, :new]
   resource :session, only: [:create, :new, :destroy]
 
