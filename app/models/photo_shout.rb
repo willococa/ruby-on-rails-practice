@@ -4,4 +4,7 @@ class PhotoShout < ApplicationRecord
   end
 
   validates :image, presence: true
+
+  
+
 end
